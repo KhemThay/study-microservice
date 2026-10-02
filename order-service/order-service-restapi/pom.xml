@@ -7,27 +7,9 @@
         <artifactId>order-service</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
-    <groupId>mptc.khay</groupId>
+
     <artifactId>order-service-restapi</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>order-service-restapi</name>
-    <description>order-service-restapi</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
-    <properties>
-        <java.version>25</java.version>
-    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -61,6 +43,10 @@
         <dependency>
             <groupId>mptc.khay</groupId>
             <artifactId>common-restapi</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>mptc.khay</groupId>
+            <artifactId>common-persistence</artifactId>
         </dependency>
         <dependency>
             <groupId>mptc.khay</groupId>

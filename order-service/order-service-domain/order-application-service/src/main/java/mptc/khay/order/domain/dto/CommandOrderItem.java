@@ -7,7 +7,7 @@ import java.util.UUID;
 public record CommandOrderItem(
         UUID productId,
         Integer quantity,
-        BigDecimal subtotal,
+        BigDecimal subTotal,
         BigDecimal price
 ) {
 }

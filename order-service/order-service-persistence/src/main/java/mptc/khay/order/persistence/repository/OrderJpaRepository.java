@@ -1,6 +1,6 @@
 package mptc.khay.order.persistence.repository;
 
-import mptc.khay.order.persistence.entity.OrderEntity;
+import mptc.khay.order.persistence.entities.OrderEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

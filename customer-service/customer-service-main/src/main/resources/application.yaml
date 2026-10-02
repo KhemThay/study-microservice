@@ -1,0 +1,30 @@
+#change customer service running port
+
+server:
+  port: 0
+
+spring:
+  application:
+    name: customer-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        namespace: ${spring.profiles.active}
+      password: nacos
+      username: nacos
+      server-addr: 127.0.0.1:8848
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: ecommerce_usr
+    password: qwerqwer
+    url: jdbc:postgresql://localhost:8432/db_customer
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+

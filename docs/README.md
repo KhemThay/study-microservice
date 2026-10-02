@@ -1,6 +1,6 @@
 # Project Documentation
 
-Documentation for **Spring_study** (`mptc.khay:Spring_study`) — a study project that builds an
+Documentation for **Study-spring** (`mptc.khay:Study-spring`) — a study project that builds an
 order microservice with **DDD** and **hexagonal architecture (ports & adapters)** on
 Spring Boot 4.1.1 / Java 25, laid out as a Maven multi-module build.
 

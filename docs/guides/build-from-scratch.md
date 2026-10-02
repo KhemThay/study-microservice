@@ -1,6 +1,6 @@
 # Build This Project From Scratch
 
-A step-by-step walkthrough that reconstructs `Spring_study` exactly as it stands today, in the
+A step-by-step walkthrough that reconstructs `Study-spring` exactly as it stands today, in the
 order the pieces have to be created. Each step says **what** to make, **why** it goes there,
 and **the rule** you just applied.
 
@@ -74,7 +74,7 @@ git init
         <relativePath/>
     </parent>
     <groupId>mptc.khay</groupId>
-    <artifactId>Spring_study</artifactId>
+    <artifactId>Study-spring</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>       <!-- aggregator: no jar -->
     <modules>

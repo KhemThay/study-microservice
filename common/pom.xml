@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>mptc.khay</groupId>
-        <artifactId>Spring_study</artifactId>
+        <artifactId>Study-spring</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
@@ -15,6 +15,7 @@
         <module>common-starter</module>
         <module>common-domain</module>
         <module>common-restapi</module>
+        <module>common-persistence</module>
     </modules>
 
 </project>

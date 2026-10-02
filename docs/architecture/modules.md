@@ -3,7 +3,7 @@
 Eleven Maven modules. Four are pure aggregators (`packaging: pom`), the rest produce jars.
 
 ```
-Spring_study                          (pom)  root: versions, dependencyManagement, compiler plugin
+Study-spring                          (pom)  root: versions, dependencyManagement, compiler plugin
 ├── common                            (pom)
 │   ├── common-domain                 (jar)  DDD building blocks + shared value objects
 │   ├── common-restapi                (jar)  shared REST error contract
@@ -20,7 +20,7 @@ Spring_study                          (pom)  root: versions, dependencyManagemen
 
 ---
 
-## Root — `Spring_study`
+## Root — `Study-spring`
 
 `pom.xml`, `packaging: pom`. Inherits `spring-boot-starter-parent:4.1.1`, which supplies
 managed versions for every Spring/Jakarta dependency so child modules can omit `<version>`.

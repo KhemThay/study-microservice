@@ -1,11 +1,11 @@
 package mptc.khay.order.persistence.mapper;
 
-import mptc.khay.domain.entity.Business;
-import mptc.khay.domain.entity.Customer;
-import mptc.khay.domain.entity.Product;
+import mptc.khay.order.domain.entity.Business;
+import mptc.khay.order.domain.entity.Customer;
+import mptc.khay.order.domain.entity.Product;
 import mptc.khay.domain.valueobject.BusinessId;
-import mptc.khay.order.persistence.entity.BusinessEntity;
-import mptc.khay.order.persistence.entity.CustomerEntity;
+import mptc.khay.order.persistence.entities.BusinessEntity;
+import mptc.khay.order.persistence.entities.CustomerEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

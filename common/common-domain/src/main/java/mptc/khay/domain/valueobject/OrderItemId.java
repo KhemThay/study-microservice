@@ -1,4 +1,7 @@
 package mptc.khay.domain.valueobject;
 
-public record OrderItemId(Integer value) {
+public record OrderItemId(
+        java.util.UUID value
+) {
+
 }

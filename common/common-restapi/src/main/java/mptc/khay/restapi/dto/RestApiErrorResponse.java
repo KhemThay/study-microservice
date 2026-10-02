@@ -6,6 +6,7 @@ import lombok.Builder;
 public record RestApiErrorResponse<T> (
         String code,
         String message,
+
         T detail
 ){
 

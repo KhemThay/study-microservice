@@ -5,10 +5,25 @@ server:
 spring:
   application:
     name: order-service
+  profiles:
+    active: prod
+  config:
+    import:
+      - nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        namespace: ${spring.profiles.active}
+      discovery:
+        namespace: ${spring.profiles.active}
+      password: nacos
+      username: nacos
+      server-addr: 127.0.0.1:8848
   datasource:
     driver-class-name: org.postgresql.Driver
-    username: spring_usr
-    password: root
+    username: ecommerce_usr
+    password: qwerqwer
     url: jdbc:postgresql://localhost:8432/db_order
   jpa:
     hibernate:
@@ -17,3 +32,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+sql:
+  init:
+    mode: always
