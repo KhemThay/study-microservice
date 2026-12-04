@@ -8,5 +8,4 @@ import java.util.UUID;
 public record OrderCreateResponse(
         UUID orderId
 ) {
-
 }

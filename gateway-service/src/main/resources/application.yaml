@@ -1,0 +1,128 @@
+server:
+  port: 8585
+  forward-headers-strategy: framework
+
+
+spring:
+  application:
+    name: gateway-service
+  profiles:
+    active: dev
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  config:
+    import:
+      - nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}
+  cloud:
+    gateway:
+      server:
+        webflux:
+#          routes:
+#            - id: swagger-ui
+#              uri: http://localhost:8585
+#              predicates:
+#                - Path=/swagger-ui/**
+#              filters:
+#                - RewritePath=/swagger-ui/?(?<segment>.*), /swagger-ui/$\{segment}
+#            - id: vuejs
+#              uri: http://[::1]:5173 #http://localhost:5173
+#              #uri: http://localhost:3000
+#              predicates:
+#                - Path=/**
+#            - id: order-service
+#              uri: lb://order-service # lb=load balance, order-service is application name
+#              predicates:
+#                - Path=/mptc-order-service/**
+#              filters:
+#                - RewritePath=/mptc-order-service/?(?<segment>.*), /$\{segment}
+          discovery:
+            locator:
+              enabled: true # enable to work with nacos service discovery
+              lower-case-service-id: true
+          trusted-proxies: ".*"
+          default-filters:
+            - SaveSession
+            - TokenRelay=
+    nacos:
+      config:
+        file-extension: yaml
+        namespace: ${spring.profiles.active}
+      discovery:
+        namespace: ${spring.profiles.active}
+      username: nacos
+      password: nacos
+      server-addr: 127.0.0.1:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8081
+        port: 8720
+        client-ip: 127.0.0.1
+      eager: true
+      web-context-unify: false
+      datasource:
+        sentinel-flow:
+          nacos:
+            server-addr: 127.0.0.1:8848
+            data-id: sentinel-flow
+            namespace: ${spring.profiles.active}
+            group-id: DEFAULT_GROUP
+            data-type: json
+            rule-type: flow
+        sentinel-degrade:
+          nacos:
+            server-addr: 127.0.0.1:8848
+            data-id: sentinel-degrade
+            namespace: ${spring.profiles.active}
+            group-id: DEFAULT_GROUP
+            data-type: json
+            rule-type: degrade
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/ecommerce
+        registration:
+          ecommerce-postman:
+            provider: keycloak
+            client-id: ecommerce-postman
+            #client-secret: secret
+            scope:
+              - openid
+              - email
+              - profile
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:8585/login/oauth2/code/ecommerce-postman
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: 'health,info,gateway'
+  endpoint:
+    gateway:
+      access: read_only
+
+scalar:
+  sources:
+    - title: Order Service
+      url: /order-service/v3/api-docs
+    - title: Customer Service
+      url: /customer-service/v3/api-docs
+    - title: User Service
+      url: /user-service/v3/api-docs
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Order Service
+        url: /order-service/v3/api-docs
+      - name: Customer Service
+        url: /customer-service/v3/api-docs
+      - name: User Service
+        url: /user-service/v3/api-docs
+    #enabled: false
+  #api-docs:
+    #enabled: false

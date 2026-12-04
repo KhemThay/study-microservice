@@ -7,9 +7,9 @@ looks like the last one.
 
 | Ring | Package root | Example |
 | --- | --- | --- |
-| Shared domain | `mptc.khay.domain` | `mptc.khay.domain.valueobject.Money` |
+| Shared domain | `mptc.khay.domain` | `valueobject.mptc.khay.customer.domain.Money` |
 | Shared REST | `mptc.khay.restapi` | `mptc.khay.restapi.exception.GlobalExceptionHandler` |
-| Order domain core | `mptc.khay.domain` | `mptc.khay.domain.entity.Order` |
+| Order domain core | `mptc.khay.domain` | `entity.mptc.khay.customer.domain.Order` |
 | Order application | `mptc.khay.order.domain` | `mptc.khay.order.domain.usecase.CreateOrderUseCase` |
 | Order REST adapter | `mptc.khay.order.restapi` | `mptc.khay.order.restapi.controller.OrderCommandController` |
 | Order persistence | `mptc.khay.order.persistence` | `mptc.khay.order.persistence.adapter.OrderRepositoryAdapter` |

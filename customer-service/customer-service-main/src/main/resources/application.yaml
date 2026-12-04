@@ -1,0 +1,56 @@
+#change customer service running port
+feign:
+  sentinel:
+    enabled: true
+
+server:
+  port: 0
+  forward-headers-strategy: framework
+
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+#  cache:
+#    type: redis
+#    redis:
+#      time-to-live: 10m        # default TTL for all caches
+#      cache-null-values: false
+  application:
+    name: customer-service
+  profiles:
+    active: dev
+  config:
+    import:
+      - nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        namespace: ${spring.profiles.active}
+      discovery:
+        namespace: ${spring.profiles.active}
+      password: nacos
+      username: nacos
+      server-addr: 127.0.0.1:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8081
+        port: 8720
+        client-ip: 127.0.0.1
+      eager: true
+      web-context-unify: false
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: ecommerce_usr
+    password: qwerqwer
+    url: jdbc:postgresql://localhost:8432/db_customer
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+

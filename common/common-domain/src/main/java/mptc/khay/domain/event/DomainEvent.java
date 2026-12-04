@@ -1,4 +1,5 @@
 package mptc.khay.domain.event;
 
-public interface DomainEvent <T>{
+// Marker interface
+public interface DomainEvent<T> {
 }

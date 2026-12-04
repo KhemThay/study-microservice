@@ -1,12 +1,14 @@
 package mptc.khay.restapi.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Builder;
 
 @Builder
-public record RestApiErrorResponse<T> (
+public record RestApiErrorResponse<T>(
         String code,
         String message,
-        T detail
-){
 
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        T detail
+) {
 }

@@ -1,6 +1,6 @@
 package mptc.khay.order.domain.port.output;
 
-import mptc.khay.domain.entity.Order;
+import mptc.khay.order.domain.entity.Order;
 
 public interface OrderRepository {
 
