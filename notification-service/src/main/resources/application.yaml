@@ -1,0 +1,12 @@
+server:
+  port: 8555
+spring:
+  application:
+    name: notification-service
+rocketmq:
+  name-server: host.docker.internal:9876
+  producer:
+    group: ${spring.application.name} # without a producer group, no RocketMQTemplate bean is created
+
+
+

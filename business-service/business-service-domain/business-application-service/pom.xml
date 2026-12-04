@@ -15,7 +15,6 @@
         <dependency>
             <groupId>mptc.khay</groupId>
             <artifactId>business-domain-core</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>mptc.khay</groupId>

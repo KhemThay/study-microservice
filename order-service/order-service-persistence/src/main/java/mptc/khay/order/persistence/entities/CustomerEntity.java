@@ -1,6 +1,5 @@
 package mptc.khay.order.persistence.entities;
 
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -21,7 +20,4 @@ public class CustomerEntity {
     private String username;
     private String familyName;
     private String givenName;
-
-
-
 }

@@ -7,7 +7,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
-import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
@@ -18,7 +17,6 @@ import java.util.UUID;
 @EntityScan(basePackages = {"mptc.khay.business.persistence"})
 @EnableJpaRepositories(basePackages = {"mptc.khay.business.persistence"})
 @SpringBootApplication
-@EnableDiscoveryClient
 public class BusinessServiceApplication {
 
     static void main(String[] args) {
@@ -50,8 +48,7 @@ public class BusinessServiceApplication {
             secondProduct.setProductAvailable(true);
             businessRepository.save(secondProduct);
 
-            log.info("Seeded businessId={}, productIds={}, {}",
-                    businessId, firstProduct.getProductId(), secondProduct.getProductId());
+            log.info("Seeded businessId={}, productIds={}, {}", businessId, firstProduct.getProductId(), secondProduct.getProductId());
         };
     }
 }

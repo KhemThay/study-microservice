@@ -6,7 +6,6 @@ import mptc.khay.domain.valueobject.BusinessId;
 import java.util.List;
 
 public class Business extends AggregateRoot<BusinessId> {
-
     private final List<Product> products;
     private final boolean active;
 
@@ -27,6 +26,7 @@ public class Business extends AggregateRoot<BusinessId> {
     public static Builder builder() {
         return new Builder();
     }
+
 
     public static final class Builder {
         private BusinessId id;

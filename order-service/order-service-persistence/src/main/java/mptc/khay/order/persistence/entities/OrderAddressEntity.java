@@ -1,6 +1,5 @@
 package mptc.khay.order.persistence.entities;
 
-
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,14 +14,11 @@ import java.util.UUID;
 @Table(name = "order_addresses")
 public class OrderAddressEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String street;
     private String postalCode;
     private String city;
 
-
     @OneToOne(mappedBy = "orderAddress")
-    private OrderEntity orderEntity;
-
+    private OrderEntity order;
 }

@@ -2,33 +2,44 @@ package mptc.khay.domain.valueobject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Objects;
 
-public record Money(BigDecimal amount) {
+public class Money {
+    // ទឹកលុយ
+    private final BigDecimal amount;
+
+    public Money(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
 
     public static final Money ZERO = new Money(BigDecimal.ZERO);
 
-    //verified < 0
+    // ផ្ទៀងផ្ទាត់ទឹកលុយធំជាងសូន្យ
     public boolean isGreaterThanZero() {
         return amount.compareTo(BigDecimal.ZERO) > 0;
     }
 
-    //verified money input
+    // ផ្ទៀងផ្ទាត់ទឹកលុយធំជាងទឹកលុយដែលបានបញ្ចូល
     public boolean isGreaterThan(Money money) {
-        return amount.compareTo(money.amount()) > 0;
+        return amount.compareTo(money.amount) > 0;
     }
 
-    //extra money
+    // បន្ថែមទឹកលុយ
     public Money add(Money money) {
         return new Money(setScale(this.amount.add(money.amount)));
     }
 
-    //sub
-    public Money subtract(Money money){
+    // ដកទឹកលុយ
+    public Money subtract(Money money) {
         return new Money(setScale(this.amount.subtract(money.amount)));
     }
 
-    //mul
-    public Money multiply(int multiplier){
+    // គុណទឹកលុយគិតទៅលើចំនួនដង
+    public Money multiply(int multiplier) {
         return new Money(setScale(this.amount.multiply(BigDecimal.valueOf(multiplier))));
     }
 
@@ -37,19 +48,14 @@ public record Money(BigDecimal amount) {
     }
 
 
-    public BigDecimal getAmount() {
-        return amount;
-    }
-
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (!(o instanceof Money money)) return false;
-        return amount.compareTo(money.amount) == 0;
+        return Objects.equals(setScale(amount), setScale(money.amount));
     }
 
     @Override
     public int hashCode() {
-        return amount.stripTrailingZeros().hashCode();
+        return Objects.hashCode(setScale(amount));
     }
 }

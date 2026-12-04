@@ -5,13 +5,14 @@ import mptc.khay.order.domain.dto.CreateOrderResult;
 import mptc.khay.order.restapi.dto.OrderCreateRequest;
 import mptc.khay.order.restapi.dto.OrderCreateResponse;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface OrderWebMapper {
 
-    // source = OrderCreateRequest
+    // Source = OrderCreateRequest
     // Target = CreateOrderCommand
-
+    @Mapping(source = "orderAddress", target = "deliveryAddress")
     CreateOrderCommand orderCreateRequestToCreateOrderCommand(
             OrderCreateRequest orderCreateRequest
     );
@@ -19,4 +20,5 @@ public interface OrderWebMapper {
     OrderCreateResponse createOrderResultToOrderCreateResponse(
             CreateOrderResult createOrderResult
     );
+
 }

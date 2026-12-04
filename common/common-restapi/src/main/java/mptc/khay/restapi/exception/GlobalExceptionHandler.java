@@ -1,6 +1,5 @@
 package mptc.khay.restapi.exception;
 
-
 import mptc.khay.restapi.dto.FieldErrorResponse;
 import mptc.khay.restapi.dto.RestApiErrorResponse;
 import org.springframework.http.HttpStatus;
@@ -19,7 +18,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public RestApiErrorResponse<?> handleException(
             MethodArgumentNotValidException e
-    ){
+    ) {
         return RestApiErrorResponse.builder()
                 .code(HttpStatus.BAD_REQUEST.getReasonPhrase())
                 .message("Data validation failed")
@@ -28,8 +27,8 @@ public class GlobalExceptionHandler {
     }
 
     private List<FieldErrorResponse> extractFieldErrors(
-            List <FieldError> fieldErrors
-    ){
+            List<FieldError> fieldErrors
+    ) {
         return fieldErrors.stream()
                 .map(fieldError -> new FieldErrorResponse(
                         fieldError.getField(),
@@ -38,4 +37,5 @@ public class GlobalExceptionHandler {
                 ))
                 .toList();
     }
+
 }

@@ -6,13 +6,36 @@ import mptc.khay.domain.valueobject.OrderId;
 import mptc.khay.domain.valueobject.OrderItemId;
 
 public class OrderItem extends BaseEntity<OrderItemId> {
-
     private OrderId orderId;
 
     private final Product product;
+
     private final Integer quantity;
+
     private final Money price;
+
     private final Money subTotal;
+
+
+    // ============ Critical Business Logic ============ //
+    // តើតម្លៃត្រឹមត្រូវដែរឬទេ?
+    boolean isPriceValid() {
+        boolean isGreaterThanZero = price.isGreaterThanZero();
+        boolean isPriceConfirmed = price.equals(product.getPrice());
+        boolean isSubTotalConfirmed = price.multiply(quantity).equals(subTotal);
+        return isGreaterThanZero && isPriceConfirmed && isSubTotalConfirmed;
+    }
+
+    public void initializeOrderItem(OrderId orderId, OrderItemId orderItemId) {
+        this.orderId = orderId;
+        super.setId(orderItemId);
+    }
+
+
+
+
+
+
 
     public OrderId getOrderId() {
         return orderId;
@@ -34,17 +57,6 @@ public class OrderItem extends BaseEntity<OrderItemId> {
         return subTotal;
     }
 
-    public void initializeOrderItem(OrderId orderId, OrderItemId orderItemId) {
-        this.orderId = orderId;
-        super.setId(orderItemId);
-    }
-
-    public boolean isPriceValid() {
-        return price.isGreaterThanZero() &&
-                price.equals(product.getPrice()) &&
-                price.multiply(quantity).equals(subTotal);
-    }
-
     private OrderItem(Builder builder) {
         super.setId(builder.id);
         orderId = builder.orderId;
@@ -54,10 +66,12 @@ public class OrderItem extends BaseEntity<OrderItemId> {
         subTotal = builder.subTotal;
     }
 
-
     public static Builder builder() {
         return new Builder();
     }
+
+
+
 
     public static final class Builder {
         private OrderItemId id;

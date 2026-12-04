@@ -1,6 +1,9 @@
 package mptc.khay.order.persistence.entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -15,7 +18,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "businesses")
 public class BusinessEntity {
-
     @Id
     private UUID businessId;
 
@@ -23,6 +25,8 @@ public class BusinessEntity {
     private UUID productId;
 
     private Boolean businessActive;
+
     private String productName;
     private BigDecimal productPrice;
+
 }

@@ -1,12 +1,13 @@
 # Change order service running port
 server:
   port: 8550
+  forward-headers-strategy: framework
 
 spring:
   application:
     name: order-service
   profiles:
-    active: prod
+    active: dev
   config:
     import:
       - nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}
@@ -20,6 +21,11 @@ spring:
       password: nacos
       username: nacos
       server-addr: 127.0.0.1:8848
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ecommerce
   datasource:
     driver-class-name: org.postgresql.Driver
     username: ecommerce_usr
@@ -36,3 +42,7 @@ spring:
 sql:
   init:
     mode: always
+rocketmq:
+  name-server: host.docker.internal:9876
+  producer:
+    group: ${spring.application.name}-group

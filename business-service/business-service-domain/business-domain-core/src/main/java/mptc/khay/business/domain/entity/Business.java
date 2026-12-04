@@ -1,8 +1,11 @@
 package mptc.khay.business.domain.entity;
 
-import mptc.khay.domain.valueobject.*;
-import mptc.khay.domain.valueobject.*;
+import mptc.khay.domain.valueobject.OrderApprovalId;
+import mptc.khay.domain.valueobject.OrderApprovalStatus;
 import mptc.khay.domain.entity.AggregateRoot;
+import mptc.khay.domain.valueobject.BusinessId;
+import mptc.khay.domain.valueobject.Money;
+import mptc.khay.domain.valueobject.OrderStatus;
 
 import java.util.List;
 import java.util.UUID;

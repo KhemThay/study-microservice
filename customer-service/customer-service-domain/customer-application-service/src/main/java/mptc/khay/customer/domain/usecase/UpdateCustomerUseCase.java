@@ -1,16 +1,17 @@
 package mptc.khay.customer.domain.usecase;
 
+import mptc.khay.customer.domain.port.output.CustomerResult;
 import mptc.khay.customer.domain.dto.UpdateCustomerCommand;
 import mptc.khay.customer.domain.dto.UpdateCustomerResult;
-import mptc.khay.customer.domain.exception.CustomerAlreadyExistsException;
-import mptc.khay.customer.domain.exception.CustomerNotFoundException;
-import mptc.khay.customer.domain.mapper.CustomerDataMapper;
-import mptc.khay.customer.domain.port.output.CustomerRepository;
-import mptc.khay.domain.valueobject.CustomerId;
-import mptc.khay.domain.valueobject.Email;
 import mptc.khay.customer.domain.entity.Customer;
 import mptc.khay.customer.domain.event.CustomerUpdatedEvent;
+import mptc.khay.customer.domain.exception.CustomerDomainException;
+import mptc.khay.customer.domain.mapper.CustomerDomainMapper;
+import mptc.khay.customer.domain.port.output.CustomerRepository;
 import mptc.khay.customer.domain.service.CustomerDomainService;
+import mptc.khay.domain.valueobject.CustomerId;
+import mptc.khay.domain.valueobject.Email;
+import mptc.khay.domain.valueobject.PhoneNumber;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -26,30 +27,33 @@ public class UpdateCustomerUseCase {
 
     private final CustomerDomainService customerDomainService;
     private final CustomerRepository customerRepository;
-    private final CustomerDataMapper customerDataMapper;
+    private final CustomerDomainMapper customerDomainMapper;
 
     @Transactional
     public UpdateCustomerResult execute(UpdateCustomerCommand updateCustomerCommand) {
-        log.info("Execute UpdateCustomerUseCase : {}", updateCustomerCommand);
 
         Customer customer = customerRepository.findById(new CustomerId(updateCustomerCommand.customerId()))
-                .orElseThrow(() -> new CustomerNotFoundException(
+                .orElseThrow(() -> new CustomerDomainException(
                         "Customer not found: " + updateCustomerCommand.customerId()));
 
         Email newEmail = new Email(updateCustomerCommand.email());
+
         if (!newEmail.equals(customer.getEmail()) && customerRepository.existsByEmail(newEmail.value())) {
-            throw new CustomerAlreadyExistsException("Email already exists");
+            throw new CustomerDomainException("Email already exists");
         }
 
-        CustomerUpdatedEvent customerUpdatedEvent = customerDomainService.updateCustomer(customer,
+        customer.updateCustomer(
                 updateCustomerCommand.familyName(),
                 updateCustomerCommand.givenName(),
                 newEmail,
-                customerDataMapper.toPhoneNumber(updateCustomerCommand.phoneNumber()));
-        Customer savedCustomer = customerRepository.save(customer);
+                new PhoneNumber(updateCustomerCommand.phoneNumber())
+        );
+
+        CustomerUpdatedEvent customerUpdatedEvent = customerDomainService.updateCustomer(customer);
+        CustomerResult savedCustomer = customerRepository.save(customer);
 
         log.info("Customer updated with id: {} at {}",
-                savedCustomer.getId().value(), customerUpdatedEvent.getUpdatedAt());
-        return new UpdateCustomerResult(savedCustomer.getId().value());
+                savedCustomer.id(), customerUpdatedEvent.getUpdatedAt());
+        return new UpdateCustomerResult(savedCustomer.id());
     }
 }

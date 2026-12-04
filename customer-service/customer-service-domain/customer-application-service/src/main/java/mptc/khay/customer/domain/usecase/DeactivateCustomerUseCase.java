@@ -1,12 +1,13 @@
 package mptc.khay.customer.domain.usecase;
 
+
 import mptc.khay.customer.domain.dto.DeactivateCustomerCommand;
-import mptc.khay.customer.domain.exception.CustomerNotFoundException;
-import mptc.khay.customer.domain.port.output.CustomerRepository;
-import mptc.khay.domain.valueobject.CustomerId;
 import mptc.khay.customer.domain.entity.Customer;
 import mptc.khay.customer.domain.event.CustomerDeactivatedEvent;
+import mptc.khay.customer.domain.exception.CustomerDomainException;
+import mptc.khay.customer.domain.port.output.CustomerRepository;
 import mptc.khay.customer.domain.service.CustomerDomainService;
+import mptc.khay.domain.valueobject.CustomerId;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -29,7 +30,7 @@ public class DeactivateCustomerUseCase {
         log.info("Execute DeactivateCustomerUseCase : {}", deactivateCustomerCommand);
 
         Customer customer = customerRepository.findById(new CustomerId(deactivateCustomerCommand.customerId()))
-                .orElseThrow(() -> new CustomerNotFoundException(
+                .orElseThrow(() -> new CustomerDomainException(
                         "Customer not found: " + deactivateCustomerCommand.customerId()));
 
         CustomerDeactivatedEvent customerDeactivatedEvent = customerDomainService.deactivateCustomer(customer);

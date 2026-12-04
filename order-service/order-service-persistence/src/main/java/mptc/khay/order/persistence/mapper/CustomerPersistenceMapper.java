@@ -1,6 +1,5 @@
 package mptc.khay.order.persistence.mapper;
 
-
 import mptc.khay.order.domain.entity.Customer;
 import mptc.khay.order.persistence.entities.CustomerEntity;
 import org.mapstruct.Mapper;
@@ -11,4 +10,6 @@ public interface CustomerPersistenceMapper {
 
     @Mapping(source = "id", target = "id.value")
     Customer customerEntityToCustomer(CustomerEntity customerEntity);
+
+
 }

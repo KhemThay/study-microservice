@@ -1,6 +1,5 @@
 package mptc.khay.order.restapi.dto;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
@@ -15,13 +14,10 @@ public record OrderCreateRequest(
         @NotNull
         UUID businessId,
         @NotNull
-        @Valid
         OrderAddressRequest orderAddress,
         @NotNull
-        @Valid
         List<OrderItemRequest> items,
         @NotNull
         BigDecimal price
 ) {
-
 }

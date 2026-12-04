@@ -1,6 +1,4 @@
 package mptc.khay.domain.valueobject;
 
-public record PhoneNumber(
-        String number
-) {
+public record PhoneNumber(String value) {
 }

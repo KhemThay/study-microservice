@@ -1,9 +1,9 @@
 package mptc.khay.business.domain.entity;
 
-import mptc.khay.domain.entity.BaseEntity;
-import mptc.khay.domain.valueobject.BusinessId;
 import mptc.khay.domain.valueobject.OrderApprovalId;
 import mptc.khay.domain.valueobject.OrderApprovalStatus;
+import mptc.khay.domain.entity.BaseEntity;
+import mptc.khay.domain.valueobject.BusinessId;
 import mptc.khay.domain.valueobject.OrderId;
 
 public class OrderApproval extends BaseEntity<OrderApprovalId> {

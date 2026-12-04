@@ -1,8 +1,8 @@
 package mptc.khay.customer.domain.entity;
 
+import mptc.khay.customer.domain.exception.CustomerDomainException;
 import mptc.khay.domain.entity.AggregateRoot;
 import mptc.khay.domain.valueobject.*;
-import mptc.khay.customer.domain.exception.CustomerDomainException;
 
 import java.util.UUID;
 
@@ -171,3 +171,5 @@ public class Customer extends AggregateRoot<CustomerId> {
         }
     }
 }
+
+

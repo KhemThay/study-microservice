@@ -1,6 +1,5 @@
 package mptc.khay.order.domain.entity;
 
-
 import mptc.khay.domain.entity.BaseEntity;
 import mptc.khay.domain.valueobject.Money;
 import mptc.khay.domain.valueobject.ProductId;
@@ -17,7 +16,7 @@ public class Product extends BaseEntity<ProductId> {
         return price;
     }
 
-    public void updateConfirmedNameAndPrice(String name, Money price){
+    public void updateConfirmedNameAndPrice(String name, Money price) {
         this.name = name;
         this.price = price;
     }
@@ -31,6 +30,7 @@ public class Product extends BaseEntity<ProductId> {
     public static Builder builder() {
         return new Builder();
     }
+
 
     public static final class Builder {
         private ProductId id;

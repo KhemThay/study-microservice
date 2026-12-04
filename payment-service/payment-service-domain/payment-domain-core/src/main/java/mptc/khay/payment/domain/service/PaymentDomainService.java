@@ -1,12 +1,21 @@
 package mptc.khay.payment.domain.service;
 
+import mptc.khay.payment.domain.entity.CreditEntry;
 import mptc.khay.payment.domain.entity.CreditHistory;
 import mptc.khay.payment.domain.entity.Payment;
-import mptc.khay.domain.valueobject.PaymentStatus;
-import mptc.khay.payment.domain.entity.CreditEntry;
+import mptc.khay.payment.domain.event.PaymentEvent;
+
+import java.util.List;
 
 public interface PaymentDomainService {
-  CreditHistory validateAndInitiatePayment(Payment payment, CreditEntry creditEntry);
 
-  void updatePaymentStatus(Payment payment, PaymentStatus newPaymentStatus);
+    PaymentEvent validateAndInitiatePayment(Payment payment,
+                                            CreditEntry creditEntry,
+                                            List<CreditHistory> creditHistories,
+                                            List<String> failureMessages);
+
+    PaymentEvent validateAndCancelPayment(Payment payment,
+                                          CreditEntry creditEntry,
+                                          List<CreditHistory> creditHistories,
+                                          List<String> failureMessages);
 }

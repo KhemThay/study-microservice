@@ -4,40 +4,39 @@ import mptc.khay.domain.entity.AggregateRoot;
 import mptc.khay.domain.valueobject.CustomerId;
 
 public class Customer extends AggregateRoot<CustomerId> {
-
-    private final String userName;
-    private final String givenName;
+    private final String username;
     private final String familyName;
+    private final String givenName;
 
     private Customer(Builder builder) {
         super.setId(builder.id);
-        userName = builder.userName;
-        givenName = builder.givenName;
+        username = builder.username;
         familyName = builder.familyName;
+        givenName = builder.givenName;
     }
 
-    public String getUserName() {
-        return userName;
+    public static Builder builder() {
+        return new Builder();
     }
 
-    public String getGivenName() {
-        return givenName;
+    public String getUsername() {
+        return username;
     }
 
     public String getFamilyName() {
         return familyName;
     }
 
-
-    public static Builder builder() {
-        return new Builder();
+    public String getGivenName() {
+        return givenName;
     }
+
 
     public static final class Builder {
         private CustomerId id;
-        private String userName;
-        private String givenName;
+        private String username;
         private String familyName;
+        private String givenName;
 
         private Builder() {
         }
@@ -47,18 +46,18 @@ public class Customer extends AggregateRoot<CustomerId> {
             return this;
         }
 
-        public Builder userName(String val) {
-            userName = val;
-            return this;
-        }
-
-        public Builder givenName(String val) {
-            givenName = val;
+        public Builder username(String val) {
+            username = val;
             return this;
         }
 
         public Builder familyName(String val) {
             familyName = val;
+            return this;
+        }
+
+        public Builder givenName(String val) {
+            givenName = val;
             return this;
         }
 

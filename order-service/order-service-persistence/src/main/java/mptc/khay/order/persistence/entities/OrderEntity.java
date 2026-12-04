@@ -1,36 +1,42 @@
 package mptc.khay.order.persistence.entities;
 
+import mptc.khay.domain.valueobject.OrderStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import mptc.khay.domain.valueobject.OrderStatus;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
+// JPA Entity must be POJO (Plain Old Java Object) class
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity
+@Entity // Create table name = order
 @Table(name = "orders")
 public class OrderEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID orderId;
+    private UUID id;
+
     private UUID customerId;
+
     private UUID businessId;
+
     private BigDecimal price;
 
-    @OneToMany(mappedBy = "order")
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItemEntity> items;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     private OrderAddressEntity orderAddress;
 
-    private OrderStatus orderStatus;
     private UUID trackingId;
-    private String failureMessages;
+
+    @Enumerated(EnumType.STRING)
+    private OrderStatus orderStatus;
+
+    private String failureMessages; // message1;message2
 
 }

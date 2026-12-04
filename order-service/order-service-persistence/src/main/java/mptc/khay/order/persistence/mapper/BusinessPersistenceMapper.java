@@ -1,11 +1,10 @@
 package mptc.khay.order.persistence.mapper;
 
-
-import mptc.khay.order.domain.entity.Business;
-import mptc.khay.order.domain.entity.Product;
 import mptc.khay.domain.valueobject.BusinessId;
 import mptc.khay.domain.valueobject.Money;
 import mptc.khay.domain.valueobject.ProductId;
+import mptc.khay.order.domain.entity.Business;
+import mptc.khay.order.domain.entity.Product;
 import mptc.khay.order.persistence.entities.BusinessEntity;
 import mptc.khay.persistence.business.exception.BusinessPersistenceException;
 import org.mapstruct.Mapper;
@@ -15,6 +14,7 @@ import java.util.UUID;
 
 @Mapper(componentModel = "spring")
 public interface BusinessPersistenceMapper {
+
     default List<UUID> businessToBusinessProducts(Business business) {
         return business.getProducts().stream()
                 .map(product -> product.getId().value())
@@ -40,4 +40,5 @@ public interface BusinessPersistenceMapper {
                 .active(businessEntity.getBusinessActive())
                 .build();
     }
+
 }
